@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Four in a Row</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ef4444'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>Four in a Row</h1>
+      <button id="reset" class="btn ghost" aria-label="Reset board">New game</button>
+    </header>
+
+    <section class="setup" id="setup">
+      <div class="card">
+        <h2>Mode</h2>
+        <div class="seg" role="tablist" aria-label="Game mode">
+          <button class="seg-btn active" data-mode="ai" role="tab">1 player vs AI</button>
+          <button class="seg-btn" data-mode="2p" role="tab">2 players</button>
+        </div>
+      </div>
+
+      <div class="card" id="aiOptions">
+        <h2>AI difficulty</h2>
+        <div class="seg" role="tablist" aria-label="AI difficulty">
+          <button class="seg-btn" data-diff="easy" role="tab">Easy</button>
+          <button class="seg-btn active" data-diff="medium" role="tab">Medium</button>
+          <button class="seg-btn" data-diff="hard" role="tab">Hard</button>
+        </div>
+        <h2 style="margin-top:14px">You play as</h2>
+        <div class="seg" role="tablist" aria-label="Your colour">
+          <button class="seg-btn active" data-you="red" role="tab"><span class="dot red"></span>Red (first)</button>
+          <button class="seg-btn" data-you="yellow" role="tab"><span class="dot yellow"></span>Yellow</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="status" aria-live="polite">
+      <div class="turn">
+        <span class="dot" id="turnDot"></span>
+        <span id="turnText">Red to move</span>
+      </div>
+      <div class="score">
+        <span><span class="dot red"></span><span id="scoreRed">0</span></span>
+        <span><span class="dot yellow"></span><span id="scoreYellow">0</span></span>
+        <span class="muted">Draws: <span id="scoreDraws">0</span></span>
+      </div>
+    </section>
+
+    <section class="board-wrap">
+      <div class="hover-row" id="hoverRow" aria-hidden="true"></div>
+      <div class="board" id="board" role="grid" aria-label="Connect Four board"></div>
+    </section>
+
+    <footer class="foot">
+      <p class="muted">Drop four discs in a row — across, down, or diagonal.</p>
+    </footer>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>
